@@ -56,7 +56,7 @@ describe('Notified', () => {
       expect(fs.readFileSync(notifiedPath, 'utf8')).toBe(
         JSON.stringify(['a', 'b'], null, 2)
       )
-      expect(fs.existsSync(`${notifiedPath}.tmp`)).toBe(false)
+      expect(fs.readdirSync(tmpDir)).toEqual(['notified.json'])
     })
 
     it('keeps the original file and removes the temp file when the rename fails', () => {
@@ -73,7 +73,7 @@ describe('Notified', () => {
       }).toThrow(failure)
 
       expect(fs.readFileSync(notifiedPath, 'utf8')).toBe(original)
-      expect(fs.existsSync(`${notifiedPath}.tmp`)).toBe(false)
+      expect(fs.readdirSync(tmpDir)).toEqual(['notified.json'])
     })
 
     it('does not record the id in memory when add fails to save', () => {

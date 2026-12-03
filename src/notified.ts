@@ -1,3 +1,4 @@
+import { writeJsonAtomicSync } from '@book000/node-utils'
 import fs from 'node:fs'
 
 export class Notified {
@@ -74,33 +75,9 @@ export class Notified {
   }
 
   /**
-   * Writes the list to a temp file in the same directory, then renames it over the target.
+   * Writes the list atomically; on failure the previous file is left intact.
    */
   private write(list: string[]): void {
-    const tmpPath = `${this.path}.tmp`
-    let fd: number | undefined
-    try {
-      fd = fs.openSync(tmpPath, 'w')
-      fs.writeFileSync(fd, JSON.stringify(list, null, 2))
-      fs.fsyncSync(fd)
-      const openedFd = fd
-      fd = undefined
-      fs.closeSync(openedFd)
-      fs.renameSync(tmpPath, this.path)
-    } catch (error) {
-      if (fd !== undefined) {
-        try {
-          fs.closeSync(fd)
-        } catch {
-          // The original error is the one worth reporting
-        }
-      }
-      try {
-        fs.rmSync(tmpPath, { force: true })
-      } catch {
-        // The original error is the one worth reporting
-      }
-      throw error
-    }
+    writeJsonAtomicSync(this.path, list, { indent: 2, fsync: true })
   }
 }
