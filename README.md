@@ -75,10 +75,13 @@ Deleting it makes the next run a first run: current entries are recorded without
 ## Usage
 
 ```bash
-# Run
+# Build (compiles TypeScript into dist/)
+pnpm build
+
+# Run the built output (node dist/main.js)
 pnpm start
 
-# Development mode (restarts on file changes)
+# Development mode (runs the TypeScript sources with tsx and restarts on file changes)
 pnpm dev
 ```
 
@@ -89,6 +92,8 @@ Put `config.json` in `./data` and start the container. `./data` is mounted at `/
 ```bash
 docker compose up -d
 ```
+
+The image compiles the TypeScript sources with `tsc` in a build stage and runs the compiled JavaScript with `node dist/main.js`. It contains production dependencies only.
 
 ## License
 

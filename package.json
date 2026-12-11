@@ -23,15 +23,18 @@
     "test": "jest --runInBand --passWithNoTests --detectOpenHandles --forceExit",
     "lint:eslint": "eslint . -c eslint.config.mjs",
     "dev": "tsx watch ./src/main.ts",
-    "start": "tsx ./src/main.ts",
-    "lint": "run-p lint:prettier lint:eslint lint:tsc"
+    "start": "node dist/main.js",
+    "lint": "run-p lint:prettier lint:eslint lint:tsc",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@book000/node-utils": "1.27.9",
+    "date-fns": "4.4.0"
   },
   "devDependencies": {
     "@book000/eslint-config": "1.18.13",
-    "@book000/node-utils": "1.27.9",
     "@types/jest": "30.0.0",
     "@types/node": "26.6.11",
-    "date-fns": "4.4.0",
     "eslint": "10.16.0",
     "jest": "30.5.2",
     "jest-expect-message": "1.1.3",
