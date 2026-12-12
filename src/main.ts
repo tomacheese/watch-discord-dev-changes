@@ -16,6 +16,13 @@ async function main() {
 
   logger.info('🤖 Starting watch-discord-dev-changes')
   const crawler = new Crawler(config)
+  // As PID 1 in the container, Node ignores SIGTERM unless a handler exists.
+  for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+    process.once(signal, () => {
+      logger.info(`🛑 Received ${signal}, stopping`)
+      crawler.stop()
+    })
+  }
   await crawler.start()
 }
 
