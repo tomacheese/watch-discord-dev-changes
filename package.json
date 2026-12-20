@@ -32,7 +32,7 @@
     "date-fns": "4.4.0"
   },
   "devDependencies": {
-    "@book000/eslint-config": "1.18.18",
+    "@book000/eslint-config": "1.18.20",
     "@types/jest": "30.0.0",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
