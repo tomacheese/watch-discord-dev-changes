@@ -28,7 +28,7 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@book000/node-utils": "1.27.26",
+    "@book000/node-utils": "1.27.27",
     "date-fns": "4.4.0"
   },
   "devDependencies": {
